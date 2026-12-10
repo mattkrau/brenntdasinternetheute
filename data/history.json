@@ -2,11 +2,11 @@
  {
   "datum": "2026-12-10",
   "brennt": true,
-  "titel": "NemesIIS: Microsoft IIS/ASP.NET per Einzel-Request übernehmbar",
+  "titel": "Microsoft IIS/ASP.NET: NemesIIS wird massenhaft ausgenutzt",
   "links": [
    "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
    "https://www.heise.de/news/NemesIIS-und-iis2bleed-Admins-muessen-Microsoft-IIS-patchen-11554135.html",
-   "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
+   "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html"
   ]
  }
 ]
