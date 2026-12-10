@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{VERDICT}} – Brennt das Internet heute wieder?</title>
+<meta name="description" content="{{VERDICT}}. {{HEADLINE}}">
+<meta property="og:title" content="{{VERDICT}} – Brennt das Internet heute wieder?">
+<meta property="og:description" content="{{HEADLINE}}">
+<meta property="og:url" content="https://{{DOMAIN}}/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{{EMOJI}}</text></svg>">
+<style>
+  :root {
+    --bg: #0b0d10; --fg: #e8e6e3; --muted: #8a8f98; --accent: #3ddc84; --glow: rgba(61,220,132,.35);
+  }
+  .fire { --bg: #120604; --fg: #fff3e6; --muted: #c9a48f; --accent: #ffb020; --glow: rgba(255,90,0,.75); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden;
+  }
+  header { padding: 1.5rem 1rem 0; text-align: center; color: var(--muted);
+           font-size: clamp(1rem, 2.4vw, 1.35rem); letter-spacing: .02em; position: relative; z-index: 2; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         text-align: center; padding: 2rem 1.25rem; position: relative; z-index: 2; }
+  .verdict {
+    font-size: clamp(7rem, 30vw, 20rem); font-weight: 900; line-height: .9; letter-spacing: -.04em;
+    color: var(--accent); text-shadow: 0 0 40px var(--glow), 0 0 120px var(--glow);
+  }
+  .fire .verdict {
+    background: linear-gradient(180deg, #fff6c2 0%, #ffcf33 30%, #ff7a00 65%, #d42a00 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 30px rgba(255,100,0,.8));
+    animation: flicker 2.2s infinite alternate;
+  }
+  @keyframes flicker {
+    0%, 100% { filter: drop-shadow(0 0 25px rgba(255,100,0,.7)); transform: scale(1); }
+    40%      { filter: drop-shadow(0 0 45px rgba(255,60,0,.95)); transform: scale(1.012) rotate(-.3deg); }
+    70%      { filter: drop-shadow(0 0 32px rgba(255,140,0,.8)); transform: scale(.996) rotate(.2deg); }
+  }
+  h1.headline { margin-top: 1.5rem; font-size: clamp(1.3rem, 3.6vw, 2.2rem); font-weight: 750; max-width: 28ch; }
+  .reason { margin-top: .75rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); max-width: 52ch; line-height: 1.5; }
+  .links { margin-top: 2.25rem; width: 100%; max-width: 640px; text-align: left; }
+  .links h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; color: var(--muted); margin-bottom: .6rem; }
+  .links ul { list-style: none; display: grid; gap: .55rem; }
+  .links li { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09);
+              border-radius: 10px; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .2rem;
+              backdrop-filter: blur(4px); }
+  .links a { color: var(--fg); text-decoration: none; font-weight: 600; line-height: 1.35; }
+  .links a:hover { color: var(--accent); }
+  .links span { font-size: .8rem; color: var(--muted); }
+  footer { padding: 1.5rem 1rem 2rem; text-align: center; color: var(--muted); font-size: .85rem;
+           position: relative; z-index: 2; display: grid; gap: .7rem; justify-items: center; }
+  .days strong { color: var(--fg); }
+  .strip { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; max-width: 340px; }
+  .strip i { width: 8px; height: 8px; border-radius: 2px; background: #2a3a30; }
+  .strip i.f { background: #ff6a00; box-shadow: 0 0 6px #ff6a00; }
+  footer a { color: var(--muted); }
+  .small { font-size: .75rem; opacity: .8; }
+
+  /* Flammen nur im Brandfall */
+  .flames { display: none; }
+  .fire .flames { display: block; position: fixed; inset: auto 0 0 0; height: 55vh; z-index: 1; pointer-events: none;
+                  filter: blur(18px); opacity: .85; }
+  .flames b { position: absolute; bottom: -12vh; width: 22vw; height: 50vh; border-radius: 50% 50% 35% 35%;
+              background: radial-gradient(ellipse at 50% 85%, #ffd34d 0%, #ff7a00 35%, #c41e00 65%, transparent 75%);
+              animation: rise 3.2s ease-in-out infinite alternate; transform-origin: bottom center; }
+  .flames b:nth-child(1) { left: -4vw; animation-delay: -.4s; }
+  .flames b:nth-child(2) { left: 14vw; height: 62vh; animation-delay: -1.3s; }
+  .flames b:nth-child(3) { left: 36vw; height: 44vh; animation-delay: -2.1s; }
+  .flames b:nth-child(4) { left: 56vw; height: 58vh; animation-delay: -.9s; }
+  .flames b:nth-child(5) { left: 78vw; height: 48vh; animation-delay: -1.7s; }
+  @keyframes rise {
+    0%   { transform: scaleY(.85) scaleX(1.05) skewX(-3deg); }
+    50%  { transform: scaleY(1.08) scaleX(.95) skewX(2deg); }
+    100% { transform: scaleY(.95) scaleX(1.02) skewX(-1deg); }
+  }
+  .fire main::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+                       background: radial-gradient(ellipse at 50% 110%, rgba(255,80,0,.35), transparent 60%); }
+  @media (prefers-reduced-motion: reduce) {
+    .fire .verdict, .flames b { animation: none; }
+  }
+</style>
+</head>
+<body class="{{STATE}}">
+  <div class="flames" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+  <header>Brennt das Internet heute wieder?</header>
+  <main>
+    <div class="verdict" role="heading" aria-level="1">{{VERDICT}}</div>
+    <h1 class="headline">{{HEADLINE}}</h1>
+    <p class="reason">{{REASON}}</p>
+    {{LINKS}}
+  </main>
+  <footer>
+    <div class="days">Letzter Großbrand: <strong>{{DAYS}}</strong></div>
+    <div class="strip" aria-label="Die letzten 30 Tage">{{STRIP}}</div>
+    <div>Stand: {{UPDATED}} Uhr · bewertet per {{METHOD}}</div>
+    <div class="small">{{IMPRESSUM}}Automatisch erstellt, ohne Gewähr. Patchen musst du trotzdem selbst.</div>
+  </footer>
+</body>
+</html>
