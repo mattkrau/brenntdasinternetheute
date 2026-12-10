@@ -13,7 +13,7 @@
   :root {
     --bg: #0b0d10; --fg: #e8e6e3; --muted: #8a8f98; --accent: #3ddc84; --glow: rgba(61,220,132,.35);
   }
-  .fire { --bg: #120604; --fg: #fff3e6; --muted: #c9a48f; --accent: #ffb020; --glow: rgba(255,90,0,.75); }
+  .fire { --bg: #120604; --fg: #fff6ee; --muted: #f1d3c0; --accent: #ffb020; --glow: rgba(255,90,0,.75); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { min-height: 100%; }
   body {
@@ -41,7 +41,8 @@
     70%      { filter: drop-shadow(0 0 32px rgba(255,140,0,.8)); transform: scale(.996) rotate(.2deg); }
   }
   h1.headline { margin-top: 1.5rem; font-size: clamp(1.3rem, 3.6vw, 2.2rem); font-weight: 750; max-width: 28ch; }
-  .reason { margin-top: .75rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); max-width: 52ch; line-height: 1.5; }
+  .reason { margin-top: .75rem; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); max-width: 52ch; line-height: 1.55; }
+  .fire h1.headline, .fire .reason { text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.85); }
   .links { margin-top: 2.25rem; width: 100%; max-width: 640px; text-align: left; }
   .links h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; color: var(--muted); margin-bottom: .6rem; }
   .links ul { list-style: none; display: grid; gap: .55rem; }
@@ -53,6 +54,11 @@
   .links span { font-size: .8rem; color: var(--muted); }
   footer { padding: 1.5rem 1rem 2rem; text-align: center; color: var(--muted); font-size: .85rem;
            position: relative; z-index: 2; display: grid; gap: .7rem; justify-items: center; }
+  .fire .links li { background: rgba(18,6,3,.82); border-color: rgba(255,140,60,.28); }
+  .fire .links span { color: #e8b99c; }
+  .fire footer { background: linear-gradient(to top, rgba(10,3,1,.92) 55%, rgba(10,3,1,0)); padding-top: 3rem;
+                 text-shadow: 0 1px 2px #000; }
+  .fire .small { opacity: 1; }
   .days strong { color: var(--fg); }
   .strip { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; max-width: 340px; }
   .strip i { width: 8px; height: 8px; border-radius: 2px; background: #2a3a30; }
@@ -63,7 +69,7 @@
   /* Flammen nur im Brandfall */
   .flames { display: none; }
   .fire .flames { display: block; position: fixed; inset: auto 0 0 0; height: 55vh; z-index: 1; pointer-events: none;
-                  filter: blur(18px); opacity: .85; }
+                  filter: blur(18px); opacity: .6; }
   .flames b { position: absolute; bottom: -12vh; width: 22vw; height: 50vh; border-radius: 50% 50% 35% 35%;
               background: radial-gradient(ellipse at 50% 85%, #ffd34d 0%, #ff7a00 35%, #c41e00 65%, transparent 75%);
               animation: rise 3.2s ease-in-out infinite alternate; transform-origin: bottom center; }
@@ -78,7 +84,9 @@
     100% { transform: scaleY(.95) scaleX(1.02) skewX(-1deg); }
   }
   .fire main::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-                       background: radial-gradient(ellipse at 50% 110%, rgba(255,80,0,.35), transparent 60%); }
+                       background: radial-gradient(ellipse at 50% 110%, rgba(255,80,0,.3), transparent 60%); }
+  .fire main::after { content: ""; position: absolute; inset: 0 max(0px, calc(50% - 480px)); z-index: -1; pointer-events: none;
+                      background: radial-gradient(ellipse 50% 50% at 50% 60%, rgba(12,4,2,.78), rgba(12,4,2,.45) 70%, transparent 100%); }
   @media (prefers-reduced-motion: reduce) {
     .fire .verdict, .flames b { animation: none; }
   }

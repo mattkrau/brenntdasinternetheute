@@ -179,10 +179,11 @@ du bewertest sie nur.
 Antworte AUSSCHLIESSLICH mit einem JSON-Objekt, ohne Markdown:
 {
   "brennt": true oder false,
-  "titel": "knappe deutsche Schlagzeile, max. 9 Wörter (bei NEIN z. B. 'Nur die üblichen Patches')",
-  "begruendung": "1–2 Sätze auf Deutsch, sachlich, trockener Humor erlaubt",
+  "titel": "knappe deutsche Schlagzeile, max. 10 Wörter, beginnt mit Hersteller und Produkt (bei NEIN z. B. 'Nur die üblichen Patches')",
+  "begruendung": "höchstens 2 kurze Sätze, max. 240 Zeichen, auf Deutsch, sachlich, trockener Humor erlaubt",
   "links": ["id", ...]
 }
+Regeln für "titel" und "begruendung": Nenne immer konkret Hersteller und Produkt (z. B. "Microsoft IIS", "Fortinet FortiOS", "Apache Tomcat"), in der Begründung zusätzlich die CVE-Nummer und den CVSS-Wert, sofern sie in den Meldungen stehen. Keine reißerischen Formulierungen, keine Fantasie-Codenamen ohne Produktnamen, nichts erfinden, was nicht in den Meldungen steht.
 Regeln für "links": nur IDs aus der gelieferten Liste. Bei JA 1–3 Meldungen zum Knaller, \
 möglichst aus verschiedenen Medien (gern eine deutsche und eine englische). Bei NEIN 0–2 \
 Meldungen zur auffälligsten Kleinigkeit des Tages ("es glimmt"), sonst leer."""
@@ -227,7 +228,7 @@ def ask_claude(items: list[dict], yesterday: dict | None) -> dict:
     return {
         "brennt": bool(v.get("brennt")),
         "titel": clean(str(v.get("titel", "")), 120),
-        "begruendung": clean(str(v.get("begruendung", "")), 400),
+        "begruendung": clean(str(v.get("begruendung", "")), 300),
         "links": [items[int(i)] for i in dict.fromkeys(ids)][:3],
         "methode": f"Claude ({MODEL})",
     }
@@ -304,7 +305,7 @@ def render(verdict: dict, history: list[dict], now: dt.datetime) -> None:
         f'<i class="{"f" if h["brennt"] else "c"}" title="{e(h["datum"])}: {e(h.get("titel", ""))}"></i>'
         for h in history[-30:]
     )
-    impressum = '<a href="/impressum.html">Impressum</a> · ' if (STATIC / "impressum.html").exists() else ""
+    impressum = '<a href="/impressum.html">Impressum</a> · <a href="/impressum.html#datenschutz">Datenschutz</a> · ' if (STATIC / "impressum.html").exists() else ""
     word = "JA" if verdict["brennt"] else "NEIN"
 
     page = TEMPLATE.read_text(encoding="utf-8")
