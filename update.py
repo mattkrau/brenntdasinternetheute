@@ -200,7 +200,8 @@ def ask_claude(items: list[dict], yesterday: dict | None) -> dict:
     if yesterday:
         context = (f"Zur Einordnung, gestriges Urteil: {'JA' if yesterday['brennt'] else 'NEIN'} – "
                    f"\"{yesterday.get('titel', '')}\". Läuft derselbe Vorfall weiter, darf es JA "
-                   f"bleiben, wenn es weiterhin massiv ausgenutzt wird.\n\n")
+                   f"bleiben, wenn es weiterhin massiv ausgenutzt wird. Erwähne das gestrige Urteil "
+                   f"nicht im Text, die Leser kennen es nicht.\n\n")
     body = {
         "model": MODEL,
         "max_tokens": 800,
@@ -305,7 +306,11 @@ def render(verdict: dict, history: list[dict], now: dt.datetime) -> None:
         f'<i class="{"f" if h["brennt"] else "c"}" title="{e(h["datum"])}: {e(h.get("titel", ""))}"></i>'
         for h in history[-30:]
     )
-    impressum = '<a href="/impressum.html">Impressum</a> · <a href="/impressum.html#datenschutz">Datenschutz</a> · ' if (STATIC / "impressum.html").exists() else ""
+    imp_src = next((f for f in (STATIC / "impressum.html", ROOT / "impressum.html") if f.exists()), None)
+    impressum = ('<a href="/impressum.html">Impressum</a> · <a href="/impressum.html#datenschutz">Datenschutz</a> · '
+                 if imp_src else "")
+    if not imp_src:
+        print("[warn] Kein impressum.html gefunden (erwartet: static/impressum.html)", file=sys.stderr)
     word = "JA" if verdict["brennt"] else "NEIN"
 
     page = TEMPLATE.read_text(encoding="utf-8")
@@ -328,6 +333,8 @@ def render(verdict: dict, history: list[dict], now: dt.datetime) -> None:
     OUT.mkdir(exist_ok=True)
     if STATIC.exists():
         shutil.copytree(STATIC, OUT, dirs_exist_ok=True)
+    if imp_src and imp_src.parent == ROOT:
+        shutil.copy2(imp_src, OUT / "impressum.html")
     (OUT / "index.html").write_text(page, encoding="utf-8")
     (OUT / "CNAME").write_text(DOMAIN + "\n")
     (OUT / "status.json").write_text(json.dumps({
@@ -348,7 +355,8 @@ def main() -> int:
         return 1
 
     history = load_history()
-    yesterday = history[-1] if history else None
+    today = now.astimezone(TZ_BERLIN).date().isoformat()
+    yesterday = next((h for h in reversed(history) if h["datum"] != today), None)
     if os.environ.get("ANTHROPIC_API_KEY"):
         try:
             verdict = ask_claude(items, yesterday)
@@ -358,7 +366,6 @@ def main() -> int:
     else:
         verdict = heuristic(items)
 
-    today = now.astimezone(TZ_BERLIN).date().isoformat()
     history = [h for h in history if h["datum"] != today]
     history.append({"datum": today, "brennt": verdict["brennt"], "titel": verdict["titel"],
                     "links": [l["link"] for l in verdict["links"]]})
