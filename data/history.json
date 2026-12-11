@@ -8,5 +8,15 @@
    "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html",
    "https://www.heise.de/news/Microsoft-Patchday-Attacken-auf-Azure-Patch-fuer-Exchange-Luecke-fehlt-noch-11554223.html"
   ]
+ },
+ {
+  "datum": "2026-12-11",
+  "brennt": true,
+  "titel": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
+  "links": [
+   "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
+   "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+   "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/"
+  ]
  }
 ]
