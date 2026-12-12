@@ -21,12 +21,20 @@
  },
  {
   "datum": "2026-12-12",
-  "brennt": true,
-  "titel": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
+  "brennt": false,
+  "titel": "Microsoft IIS: Weitere ausgenutzte RCE-Lücke, Notfall-Update verfügbar",
+  "themen": [
+   "glimmt: Microsoft IIS: Weitere ausgenutzte RCE-Lücke, Notfall-Update verfügbar",
+   "glimmt: Vite: Kritische Lücke CVE-2026-140097 wird für Havoc-Malware ausgenutzt"
+  ],
   "links": [
    "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
-   "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
-   "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
-  ]
+   "https://www.heise.de/news/Admin-Sonderschichten-Weitere-IIS-Luecke-mit-ungeplantem-Windows-Update-11557012.html",
+   "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+   "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+   "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
+  ],
+  "methode": "Claude (claude-sonnet-5-5)",
+  "stand": "2026-12-12T09:35:17+00:00"
  }
 ]
