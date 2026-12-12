@@ -19,6 +19,8 @@ import os
 import re
 import shutil
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
@@ -218,8 +220,22 @@ def ask_claude(items: list[dict], yesterday: dict | None) -> dict:
         headers={"x-api-key": key, "anthropic-version": "2023-06-01",
                  "content-type": "application/json"},
     )
-    with urllib.request.urlopen(req, timeout=120) as r:
-        resp = json.loads(r.read())
+    resp = None
+    for attempt in range(1, 5):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                resp = json.loads(r.read())
+            break
+        except urllib.error.HTTPError as ex:
+            detail = ex.read().decode(errors="replace")[:500]
+            print(f"[warn] Claude API HTTP {ex.code} (Versuch {attempt}/4): {detail}", file=sys.stderr)
+            if ex.code not in (408, 429, 500, 502, 503, 504, 529) or attempt == 4:
+                raise RuntimeError(f"Claude API HTTP {ex.code}: {detail}") from None
+        except (urllib.error.URLError, TimeoutError) as ex:
+            print(f"[warn] Claude API nicht erreichbar (Versuch {attempt}/4): {ex}", file=sys.stderr)
+            if attempt == 4:
+                raise
+        time.sleep(20 * attempt)
     text = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
@@ -361,14 +377,18 @@ def main() -> int:
         try:
             verdict = ask_claude(items, yesterday)
         except Exception as ex:
-            print(f"[warn] Claude-Bewertung fehlgeschlagen ({ex}), nutze Heuristik", file=sys.stderr)
-            verdict = heuristic(items)
+            # Lieber laut scheitern (roter Lauf + Mail von GitHub) als Heuristik-Müll veröffentlichen.
+            # Die alte Seite bleibt dann einfach stehen.
+            print(f"::error::Claude-Bewertung fehlgeschlagen: {ex}")
+            return 1
     else:
+        print("::warning::ANTHROPIC_API_KEY fehlt – nutze Keyword-Heuristik")
         verdict = heuristic(items)
 
     history = [h for h in history if h["datum"] != today]
     history.append({"datum": today, "brennt": verdict["brennt"], "titel": verdict["titel"],
-                    "links": [l["link"] for l in verdict["links"]]})
+                    "links": [l["link"] for l in verdict["links"]],
+                    "methode": verdict["methode"], "stand": now.isoformat(timespec="seconds")})
     history = history[-400:]
 
     render(verdict, history, now)
@@ -380,3 +400,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+    
