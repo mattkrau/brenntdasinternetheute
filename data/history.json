@@ -50,11 +50,19 @@
  {
   "datum": "2026-12-14",
   "brennt": false,
-  "zustand": "nein",
-  "titel": "Nur die üblichen Patches",
-  "themen": [],
-  "links": [],
+  "zustand": "noch",
+  "titel": "Microsoft IIS/ASP.NET: NemesIIS und IIS2Bleed treffen weitere Opfer",
+  "themen": [
+   "noch: Microsoft IIS/ASP.NET: NemesIIS und IIS2Bleed treffen weitere Opfer",
+   "glimmt: Vite: Kritische Lücke wird aktiv für Backdoor-Angriffe ausgenutzt"
+  ],
+  "links": [
+   "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+   "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html",
+   "https://www.heise.de/news/Vite-Kritische-Luecke-im-Dev-Server-attackiert-11558937.html",
+   "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+  ],
   "methode": "Claude (claude-sonnet-5-5)",
-  "stand": "2026-12-14T02:39:57+00:00"
+  "stand": "2026-12-14T22:58:43+00:00"
  }
 ]
