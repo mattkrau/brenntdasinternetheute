@@ -46,5 +46,15 @@
   "links": [],
   "methode": "Claude (claude-sonnet-5-5)",
   "stand": "2026-12-13T20:06:13+00:00"
+ },
+ {
+  "datum": "2026-12-14",
+  "brennt": false,
+  "zustand": "nein",
+  "titel": "Nur die üblichen Patches",
+  "themen": [],
+  "links": [],
+  "methode": "Claude (claude-sonnet-5-5)",
+  "stand": "2026-12-14T02:39:57+00:00"
  }
 ]
