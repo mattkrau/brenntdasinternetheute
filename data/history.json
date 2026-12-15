@@ -64,5 +64,24 @@
   ],
   "methode": "Claude (claude-sonnet-5-5)",
   "stand": "2026-12-14T22:58:43+00:00"
+ },
+ {
+  "datum": "2026-12-15",
+  "brennt": false,
+  "zustand": "noch",
+  "titel": "Microsoft IIS/ASP.NET: NemesIIS-Lücke wird per Wurm automatisiert ausgenutzt",
+  "themen": [
+   "noch: Microsoft IIS/ASP.NET: NemesIIS-Lücke wird per Wurm automatisiert ausgenutzt",
+   "glimmt: Vite: Kritische Lücke wird für Backdoor gegen KI-Coding-Tools ausgenutzt"
+  ],
+  "links": [
+   "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+   "https://www.heise.de/news/Microsoft-Luecke-Angreifer-dringen-bei-Atomforschern-und-NASA-ein-11560763.html",
+   "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+   "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+   "https://www.heise.de/news/Vite-Kritische-Luecke-im-Dev-Server-attackiert-11558937.html"
+  ],
+  "methode": "Claude (claude-sonnet-5-5)",
+  "stand": "2026-12-15T08:56:53+00:00"
  }
 ]
