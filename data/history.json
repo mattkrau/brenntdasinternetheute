@@ -86,20 +86,21 @@
  },
  {
   "datum": "2026-12-16",
-  "brennt": false,
-  "zustand": "noch",
-  "titel": "Microsoft IIS/ASP.NET: NemesIIS-Wurm verbreitet sich auf IIS-Servern",
+  "brennt": true,
+  "zustand": "ja",
+  "titel": "Cisco ASA und FTD: Kritische VPN-Lücke wird aktiv ausgenutzt",
   "themen": [
-   "noch: Microsoft IIS/ASP.NET: NemesIIS-Wurm verbreitet sich auf IIS-Servern",
-   "glimmt: VMware vCenter Server: Auth-Bypass wird aktiv ausgenutzt"
+   "brand: Cisco ASA und FTD: Kritische VPN-Lücke wird aktiv ausgenutzt",
+   "noch: Microsoft IIS/ASP.NET: NemesIIS-Wurm verbreitet sich weiter auf Servern"
   ],
   "links": [
+   "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+   "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+   "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
    "https://www.heise.de/news/NemesIIS-Wurm-befaellt-anfaellige-IIS-Server-11562528.html",
-   "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
-   "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
-   "https://www.heise.de/news/Angriffe-auf-Luecken-in-OnlyOffice-NetScaler-und-vCenter-11562407.html"
+   "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
   ],
   "methode": "Claude (claude-sonnet-5-5)",
-  "stand": "2026-12-16T16:08:56+00:00"
+  "stand": "2026-12-16T20:25:24+00:00"
  }
 ]
