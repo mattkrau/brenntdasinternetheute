@@ -88,18 +88,18 @@
   "datum": "2026-12-16",
   "brennt": false,
   "zustand": "noch",
-  "titel": "Microsoft IIS/ASP.NET: NemesIIS-Lücke trifft weiter neue Opfer",
+  "titel": "Microsoft IIS/ASP.NET: NemesIIS-Wurm infiziert Server, Trend Micro betroffen",
   "themen": [
-   "noch: Microsoft IIS/ASP.NET: NemesIIS-Lücke trifft weiter neue Opfer",
-   "glimmt: Citrix NetScaler SVM: Kritische Lücke wird per KI-Agent ausgenutzt"
+   "noch: Microsoft IIS/ASP.NET: NemesIIS-Wurm infiziert Server, Trend Micro betroffen",
+   "glimmt: Citrix NetScaler SVM: KI-Agent nutzt kritische Auth-Bypass-Lücke aus"
   ],
   "links": [
    "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
-   "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
    "https://www.heise.de/news/Microsoft-Luecke-Angreifer-dringen-bei-Atomforschern-und-NASA-ein-11560763.html",
+   "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
    "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
   ],
   "methode": "Claude (claude-sonnet-5-5)",
-  "stand": "2026-12-16T01:23:34+00:00"
+  "stand": "2026-12-16T05:13:32+00:00"
  }
 ]
