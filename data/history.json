@@ -298,5 +298,54 @@
   ],
   "methode": "Claude (claude-sonnet-5-5)",
   "stand": "2026-12-17T17:20:07+00:00"
+ },
+ {
+  "datum": "2026-12-17",
+  "stand": "2026-12-17T19:21:12+00:00",
+  "zustand": "noch",
+  "brennt": false,
+  "titel": "Microsoft IIS/ASP.NET: NemesIIS eskaliert bis zu Ransomware und DOJ-Einbruch",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "noch",
+    "titel": "Microsoft IIS/ASP.NET: NemesIIS eskaliert bis zu Ransomware und DOJ-Einbruch",
+    "begruendung": "NemesIIS-Angriffe reichen laut Berichten von Aufklärung bis zu Ransomware, das US-Justizministerium wurde per KI-gestütztem Angriff kompromittiert. Zusätzlich wird die HTTP.sys-Lücke IIS2Bleed (CVE-2026-145705) jetzt ausgenutzt.",
+    "links": [
+     {
+      "titel": "US Justice Department confirms cyberattack amid AI hacking wave",
+      "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "NemesIIS exploitation: From reconnaissance to ransomware",
+      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "Microsoft: Windows IIS2Bleed flaw now exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/",
+      "quelle": "BleepingComputer"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Fortinet FortiWeb: Kritische Lücke legt Admin-Hintertüren an",
+    "begruendung": "CVE-2026-142383 (CVSS 9.8) ist ein unauthentifizierter Auth-Bypass, der aktiv ausgenutzt wird und Backdoor-Admins anlegt, die Patches überleben. Als Web Application Firewall ist FortiWeb weniger verbreitet als die Großen.",
+    "links": [
+     {
+      "titel": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
