@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-brenntdasinternetheutewieder.de – täglicher Brand-Check.
+brenntdasinternetheute.de – täglicher Brand-Check.
 
 Sammelt die Security-News der letzten ~30 Stunden (RSS/Atom + CISA KEV),
 lässt Claude entscheiden, ob heute ein echter Knaller dabei ist, und
@@ -33,7 +33,7 @@ HISTORY_FILE = ROOT / "data" / "history.json"
 TEMPLATE = ROOT / "template.html"
 TEMPLATE_ARCHIV = ROOT / "template_archiv.html"
 
-DOMAIN = os.environ.get("SITE_DOMAIN", "brenntdasinternetheutewieder.de")
+DOMAIN = os.environ.get("SITE_DOMAIN", "brenntdasinternetheute.de")
 # In GitHub Actions automatisch das eigene Repo, sonst per REPO_URL setzen
 REPO_URL = os.environ.get("REPO_URL") or (
     f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ['GITHUB_REPOSITORY']}"
