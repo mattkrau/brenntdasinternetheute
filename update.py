@@ -31,8 +31,14 @@ OUT = ROOT / "public"
 STATIC = ROOT / "static"
 HISTORY_FILE = ROOT / "data" / "history.json"
 TEMPLATE = ROOT / "template.html"
+TEMPLATE_ARCHIV = ROOT / "template_archiv.html"
 
 DOMAIN = os.environ.get("SITE_DOMAIN", "brenntdasinternetheutewieder.de")
+# In GitHub Actions automatisch das eigene Repo, sonst per REPO_URL setzen
+REPO_URL = os.environ.get("REPO_URL") or (
+    f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{os.environ['GITHUB_REPOSITORY']}"
+    if os.environ.get("GITHUB_REPOSITORY") else "")
+MAX_RUNS = 5000  # ca. 4 Jahre bei 3 Läufen pro Tag
 MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")
 WINDOW_HOURS = int(os.environ.get("WINDOW_HOURS", "30"))
 MAX_ITEMS = 160
@@ -363,6 +369,102 @@ def load_history() -> list[dict]:
         return []
 
 
+# --------------------------------------------------------------------------- #
+# Verlauf: ein Eintrag pro Lauf
+# --------------------------------------------------------------------------- #
+ZUSTAND_RANK = {"nein": 0, "noch": 1, "ja": 2}
+ZUSTAND_WORT = {"ja": "JA", "noch": "BRENNT NOCH", "nein": "NEIN"}
+ZUSTAND_CSS = {"ja": "f", "noch": "n", "nein": "c"}
+WOCHENTAGE = ("Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag")
+MONATE = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August",
+          "September", "Oktober", "November", "Dezember")
+
+
+def run_from_verdict(verdict: dict, today: str, now: dt.datetime) -> dict:
+    """Ergebnis eines Laufs so, wie es im Verlauf gespeichert wird (vollständig, fürs Archiv)."""
+    return {
+        "datum": today,
+        "stand": now.isoformat(timespec="seconds"),
+        "zustand": verdict["zustand"],
+        "brennt": verdict["brennt"],
+        "titel": verdict["titel"],
+        "methode": verdict["methode"],
+        "themen": [{
+            "stufe": t["stufe"],
+            "titel": t["titel"],
+            "begruendung": t["begruendung"],
+            "links": [{"titel": l["title"], "url": l["link"], "quelle": l["source"]} for l in t["links"]],
+        } for t in verdict["themen"]],
+    }
+
+
+def norm_run(h: dict) -> dict:
+    """Macht alte Verlaufseinträge (Themen nur als Text, Links ohne Zuordnung) anzeigbar."""
+    themen, loose = [], []
+    for t in h.get("themen") or []:
+        if isinstance(t, dict):
+            themen.append(t)
+        else:
+            stufe, sep, titel = str(t).partition(": ")
+            if not sep or stufe not in STUFEN:
+                stufe, titel = ("brand" if h.get("brennt") else "glimmt"), str(t)
+            themen.append({"stufe": stufe, "titel": titel, "begruendung": "", "links": []})
+    if not themen and h.get("titel") and h.get("titel") != DEFAULT_TITLE:
+        themen.append({"stufe": "brand" if h.get("brennt") else "glimmt",
+                       "titel": h["titel"], "begruendung": "", "links": []})
+    if not any(t.get("links") for t in themen):
+        loose = [u for u in h.get("links", []) if isinstance(u, str)]
+    return {
+        "datum": h["datum"],
+        "stand": h.get("stand"),
+        "zustand": h.get("zustand") or ("ja" if h.get("brennt") else "nein"),
+        "brennt": bool(h.get("brennt")),
+        "titel": h.get("titel", ""),
+        "methode": h.get("methode", ""),
+        "themen": themen,
+        "lose_links": loose,
+    }
+
+
+def group_days(history: list[dict]) -> dict[str, list[dict]]:
+    days: dict[str, list[dict]] = {}
+    for h in history:
+        days.setdefault(h["datum"], []).append(norm_run(h))
+    for runs in days.values():
+        runs.sort(key=lambda r: r["stand"] or "")
+    return dict(sorted(days.items()))
+
+
+def day_state(runs: list[dict]) -> str:
+    return max((r["zustand"] for r in runs), key=ZUSTAND_RANK.get)
+
+
+def day_titles(runs: list[dict], limit: int = 3) -> list[str]:
+    """Die wichtigsten, unterschiedlichen Thementitel eines Tages."""
+    seen, out = set(), []
+    for r in sorted(runs, key=lambda r: -ZUSTAND_RANK[r["zustand"]]):
+        for t in sorted(r["themen"], key=lambda t: STUFEN.index(t["stufe"]) if t["stufe"] in STUFEN else 9):
+            key = t["titel"].split(":")[0].strip().lower()
+            if key not in seen:
+                seen.add(key)
+                out.append(t["titel"])
+    return out[:limit]
+
+
+def datum_lang(d: str) -> str:
+    x = dt.date.fromisoformat(d)
+    return f"{WOCHENTAGE[x.weekday()]}, {x.day}. {MONATE[x.month - 1]} {x.year}"
+
+
+def uhrzeit(stand: str | None) -> str:
+    if not stand:
+        return "Uhrzeit unbekannt"
+    return dt.datetime.fromisoformat(stand).astimezone(TZ_BERLIN).strftime("%H:%M Uhr")
+
+
+# --------------------------------------------------------------------------- #
+# Rendern
+# --------------------------------------------------------------------------- #
 def topic_label(stufe: str, idx: int, zustand: str) -> str:
     if stufe == "brand":
         return "Brandherd" if idx == 0 else "Zweiter Brandherd"
@@ -373,88 +475,199 @@ def topic_label(stufe: str, idx: int, zustand: str) -> str:
     return "Es glimmt" if idx == 0 else "Glimmt auch"
 
 
-def render_topics(verdict: dict) -> str:
+def legacy_link(url: str) -> dict:
+    """Alte Läufe speicherten nur URLs: daraus Titel (aus dem Pfad) und Quelle (Domain) ableiten."""
+    from urllib.parse import urlparse
+    u = urlparse(url)
+    slug = [x for x in u.path.split("/") if x][-1:] or [u.netloc]
+    title = re.sub(r"\.(html?|php)$", "", slug[0])
+    if CVE_RE.fullmatch(title):
+        return {"url": url, "titel": title.upper(), "quelle": u.netloc.removeprefix("www.")}
+    title = re.sub(r"-\d{6,}$", "", title).replace("-", " ").replace("_", " ").strip()
+    return {"url": url, "titel": title[:1].upper() + title[1:], "quelle": u.netloc.removeprefix("www.")}
+
+
+def links_html(links: list[dict]) -> str:
     e = html.escape
-    if not verdict["themen"]:
-        return (f'<section class="topic lead"><h1 class="ttitle">{e(DEFAULT_TITLE)}</h1>'
-                f'<p class="reason">{e(DEFAULT_REASON)}</p></section>')
+    items = "".join(
+        f'<li><a href="{e(l["url"])}" rel="noopener nofollow" target="_blank">{e(l.get("titel") or l["url"])}</a>'
+        + (f'<span>{e(l["quelle"])}</span>' if l.get("quelle") else "") + "</li>"
+        for l in links if str(l.get("url", "")).startswith(("https://", "http://"))
+    )
+    return f'<ul class="tlinks">{items}</ul>' if items else ""
+
+
+def render_topics(run: dict, lead: bool = True) -> str:
+    """Themen eines Laufs. lead=True: erstes Thema groß (Startseite)."""
+    e = html.escape
+    if not run["themen"]:
+        cls = "topic lead" if lead else "topic second"
+        return (f'<section class="{cls}"><{"h1" if lead else "h3"} class="ttitle">{e(DEFAULT_TITLE)}'
+                f'</{"h1" if lead else "h3"}><p class="reason">{e(DEFAULT_REASON)}</p>'
+                + links_html([legacy_link(u) for u in run.get("lose_links", [])]) + "</section>")
     parts = []
-    for idx, t in enumerate(verdict["themen"]):
-        links = "".join(
-            f'<li><a href="{e(l["link"])}" rel="noopener nofollow" target="_blank">{e(l["title"])}</a>'
-            f'<span>{e(l["source"])}</span></li>'
-            for l in t["links"] if l["link"].startswith(("https://", "http://"))
-        )
-        tag = "h1" if idx == 0 else "h2"
+    for idx, t in enumerate(run["themen"]):
+        big = lead and idx == 0
+        tag = "h1" if big else ("h2" if lead else "h3")
         parts.append(
-            f'<section class="topic {"lead" if idx == 0 else "second"} {t["stufe"]}">'
-            f'<div class="tlabel">{e(topic_label(t["stufe"], idx, verdict["zustand"]))}</div>'
+            f'<section class="topic {"lead" if big else "second"} {e(t["stufe"])}">'
+            f'<div class="tlabel">{e(topic_label(t["stufe"], idx, run["zustand"]))}</div>'
             f'<{tag} class="ttitle">{e(t["titel"])}</{tag}>'
-            f'<p class="reason">{e(t["begruendung"])}</p>'
-            + (f'<ul class="tlinks">{links}</ul>' if links else "")
+            + (f'<p class="reason">{e(t["begruendung"])}</p>' if t.get("begruendung") else "")
+            + links_html(t.get("links", []))
             + "</section>"
         )
+    if run.get("lose_links"):
+        parts.append('<section class="topic second"><div class="tlabel">Quellen</div>'
+                     + links_html([legacy_link(u) for u in run["lose_links"]]) + "</section>")
     return "".join(parts)
+
+
+def footer_links(imp_src: Path | None) -> str:
+    parts = ['<a href="/archiv/">Archiv</a>']
+    if REPO_URL:
+        parts.append(f'<a href="{html.escape(REPO_URL)}" rel="noopener">Quellcode auf GitHub</a>')
+    if imp_src:
+        parts += ['<a href="/impressum.html">Impressum</a>', '<a href="/impressum.html#datenschutz">Datenschutz</a>']
+    return " · ".join(parts) + " · "
+
+
+def render_strip(days: dict[str, list[dict]], today_berlin: dt.date) -> str:
+    """Leiste der letzten 30 Kalendertage; Tage mit Daten verlinken ins Archiv."""
+    e = html.escape
+    out = []
+    for i in range(29, -1, -1):
+        d = (today_berlin - dt.timedelta(days=i)).isoformat()
+        runs = days.get(d)
+        if not runs:
+            out.append(f'<i class="x" title="{d}: keine Daten"></i>')
+            continue
+        st = day_state(runs)
+        tip = f'{d}: {ZUSTAND_WORT[st]} – ' + "; ".join(day_titles(runs, 2) or [DEFAULT_TITLE])
+        out.append(f'<a href="/archiv/{d}.html" title="{e(tip)}"><i class="{ZUSTAND_CSS[st]}"></i></a>')
+    return "".join(out)
+
+
+def render_archive(days: dict[str, list[dict]], footer: str) -> None:
+    e = html.escape
+    tpl = TEMPLATE_ARCHIV.read_text(encoding="utf-8")
+    adir = OUT / "archiv"
+    adir.mkdir(parents=True, exist_ok=True)
+    dates = list(days)
+
+    def page(title: str, heading: str, sub: str, nav: str, content: str, state: str) -> str:
+        x = tpl
+        for k, v in {"PAGE_TITLE": e(title), "HEADING": heading, "SUB": sub, "NAV": nav,
+                     "CONTENT": content, "FOOTER": footer, "STATE": state, "DOMAIN": e(DOMAIN)}.items():
+            x = x.replace("{{" + k + "}}", v)
+        return x
+
+    # Tagesseiten
+    for i, d in enumerate(dates):
+        runs = days[d]
+        st = day_state(runs)
+        prev_l = f'<a href="/archiv/{dates[i-1]}.html">← {e(datum_lang(dates[i-1]))}</a>' if i > 0 else "<span></span>"
+        next_l = (f'<a href="/archiv/{dates[i+1]}.html">{e(datum_lang(dates[i+1]))} →</a>'
+                  if i < len(dates) - 1 else '<a href="/">Heute →</a>')
+        nav = f'<nav class="daynav">{prev_l}<a href="/archiv/">Übersicht</a>{next_l}</nav>'
+        cards = []
+        for r in reversed(runs):  # neuester Lauf oben
+            cards.append(
+                f'<article class="run {ZUSTAND_CSS[r["zustand"]]}">'
+                f'<header><span class="badge {ZUSTAND_CSS[r["zustand"]]}">{ZUSTAND_WORT[r["zustand"]]}</span>'
+                f'<span class="meta">{e(uhrzeit(r["stand"]))}'
+                + (f' · {e(r["methode"])}' if r["methode"] else "") + "</span></header>"
+                + render_topics(r, lead=False) + "</article>")
+        n = len(runs)
+        sub = (f'<span class="badge big {ZUSTAND_CSS[st]}">{ZUSTAND_WORT[st]}</span>'
+               f'<span class="meta">{n} {"Lauf" if n == 1 else "Läufe"} an diesem Tag</span>')
+        (adir / f"{d}.html").write_text(
+            page(f"{datum_lang(d)} – Brennt das Internet heute wieder?", e(datum_lang(d)), sub, nav,
+                 "".join(cards), ZUSTAND_CSS[st]), encoding="utf-8")
+
+    # Übersicht, nach Monaten gruppiert
+    rows, month = [], None
+    for d in reversed(dates):
+        x = dt.date.fromisoformat(d)
+        m = f"{MONATE[x.month - 1]} {x.year}"
+        if m != month:
+            if month:
+                rows.append("</ul>")
+            rows.append(f'<h2 class="month">{e(m)}</h2><ul class="days">')
+            month = m
+        runs = days[d]
+        st = day_state(runs)
+        titles = day_titles(runs) or [DEFAULT_TITLE]
+        rows.append(
+            f'<li><a href="/archiv/{d}.html"><span class="badge {ZUSTAND_CSS[st]}">{ZUSTAND_WORT[st]}</span>'
+            f'<span class="dname">{e(WOCHENTAGE[x.weekday()][:2])} {x.day:02d}.{x.month:02d}.</span>'
+            f'<span class="dtitles">{"<br>".join(e(t) for t in titles)}</span></a></li>')
+    if month:
+        rows.append("</ul>")
+    sub = f'<span class="meta">{len(dates)} Tage, {sum(len(r) for r in days.values())} Läufe</span>'
+    nav = '<nav class="daynav"><span></span><a href="/">Zur aktuellen Lage</a><span></span></nav>'
+    (adir / "index.html").write_text(
+        page("Archiv – Brennt das Internet heute wieder?", "Archiv", sub, nav, "".join(rows), "c"),
+        encoding="utf-8")
 
 
 def render(verdict: dict, history: list[dict], now: dt.datetime) -> None:
     e = html.escape
-    fires = [h["datum"] for h in history if h["brennt"]]
+    today_b = now.astimezone(TZ_BERLIN).date()
+    days = group_days(history)
+    fire_days = [d for d, runs in days.items() if any(r["brennt"] for r in runs)]
     if verdict["brennt"]:
         days_txt = "heute. Natürlich heute."
-    elif fires:
-        days = (now.astimezone(TZ_BERLIN).date() - dt.date.fromisoformat(max(fires))).days
-        days_txt = "gestern" if days == 1 else f"vor {days} Tagen"
+    elif fire_days:
+        n = (today_b - dt.date.fromisoformat(max(fire_days))).days
+        days_txt = "heute" if n == 0 else "gestern" if n == 1 else f"vor {n} Tagen"
         if verdict["zustand"] == "noch":
             days_txt += ", gelöscht ist er nicht"
     else:
         days_txt = "noch keiner seit Beginn der Aufzeichnung"
 
-    strip = "".join(
-        f'<i class="{ {"ja": "f", "noch": "n"}.get(h.get("zustand", "ja" if h["brennt"] else "nein"), "c") }" '
-        f'title="{e(h["datum"])}: {e(h.get("titel", ""))}"></i>'
-        for h in history[-30:]
-    )
     imp_src = next((f for f in (STATIC / "impressum.html", ROOT / "impressum.html") if f.exists()), None)
-    impressum = ('<a href="/impressum.html">Impressum</a> · <a href="/impressum.html#datenschutz">Datenschutz</a> · '
-                 if imp_src else "")
     if not imp_src:
         print("[warn] Kein impressum.html gefunden (erwartet: static/impressum.html)", file=sys.stderr)
+    footer = footer_links(imp_src)
+    today = today_b.isoformat()
+    n_today = len(days.get(today, []))
+    current = norm_run(run_from_verdict(verdict, today, now))
 
     page = TEMPLATE.read_text(encoding="utf-8")
     for k, v in {
         "STATE": {"ja": "fire", "noch": "ember", "nein": "calm"}[verdict["zustand"]],
-        "VERDICT": {"ja": "JA", "noch": "BRENNT NOCH", "nein": "NEIN"}[verdict["zustand"]],
+        "VERDICT": ZUSTAND_WORT[verdict["zustand"]],
         "EMOJI": {"ja": "🔥", "noch": "♨️", "nein": "🧯"}[verdict["zustand"]],
         "HEADLINE": e(verdict["titel"]),
-        "TOPICS": render_topics(verdict),
+        "TOPICS": render_topics(current, lead=True),
         "DAYS": e(days_txt),
-        "STRIP": strip,
+        "STRIP": render_strip(days, today_b),
         "UPDATED": now.astimezone(TZ_BERLIN).strftime("%d.%m.%Y, %H:%M"),
         "METHOD": e(verdict["methode"]),
-        "IMPRESSUM": impressum,
+        "TODAYLINK": (f'<a href="/archiv/{today}.html">{"alle " + str(n_today) + " Läufe" if n_today > 1 else "Lauf"} von heute</a>'),
+        "IMPRESSUM": footer,
         "DOMAIN": e(DOMAIN),
     }.items():
         page = page.replace("{{" + k + "}}", v)
 
-    OUT.mkdir(exist_ok=True)
+    if OUT.exists():
+        shutil.rmtree(OUT)  # sauber neu bauen, keine verwaisten Archivseiten
+    OUT.mkdir()
     if STATIC.exists():
         shutil.copytree(STATIC, OUT, dirs_exist_ok=True)
     if imp_src and imp_src.parent == ROOT:
         shutil.copy2(imp_src, OUT / "impressum.html")
     (OUT / "index.html").write_text(page, encoding="utf-8")
     (OUT / "CNAME").write_text(DOMAIN + "\n")
+    render_archive(days, footer)
     (OUT / "status.json").write_text(json.dumps({
         "brennt": verdict["brennt"],
         "zustand": verdict["zustand"],
         "titel": verdict["titel"],
-        "themen": [{
-            "stufe": t["stufe"],
-            "titel": t["titel"],
-            "begruendung": t["begruendung"],
-            "links": [{"titel": l["title"], "url": l["link"], "quelle": l["source"]} for l in t["links"]],
-        } for t in verdict["themen"]],
+        "themen": run_from_verdict(verdict, today, now)["themen"],
         "aktualisiert": now.isoformat(timespec="seconds"),
+        "archiv": f"https://{DOMAIN}/archiv/{today}.html",
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
@@ -469,8 +682,12 @@ def main() -> int:
     history = load_history()
     today = now.astimezone(TZ_BERLIN).date().isoformat()
     week_ago = (now.astimezone(TZ_BERLIN).date() - dt.timedelta(days=7)).isoformat()
-    recent_fires = [h for h in history if week_ago <= h["datum"] < today
-                    and (h["brennt"] or h.get("zustand") == "noch")]
+    recent_fires = []
+    for d, runs in group_days(history).items():
+        if week_ago <= d < today and day_state(runs) != "nein":
+            titles = [f'{t["stufe"]}: {t["titel"]}' for r in runs for t in r["themen"]
+                      if t["stufe"] in ("brand", "noch")]
+            recent_fires.append({"datum": d, "themen": list(dict.fromkeys(titles))[:4]})
     if os.environ.get("ANTHROPIC_API_KEY"):
         try:
             verdict = ask_claude(items, recent_fires)
@@ -483,18 +700,8 @@ def main() -> int:
         print("::warning::ANTHROPIC_API_KEY fehlt – nutze Keyword-Heuristik")
         verdict = heuristic(items)
 
-    history = [h for h in history if h["datum"] != today]
-    history.append({
-        "datum": today,
-        "brennt": verdict["brennt"],
-        "zustand": verdict["zustand"],
-        "titel": verdict["titel"],
-        "themen": [f'{t["stufe"]}: {t["titel"]}' for t in verdict["themen"]],
-        "links": [l["link"] for t in verdict["themen"] for l in t["links"]],
-        "methode": verdict["methode"],
-        "stand": now.isoformat(timespec="seconds"),
-    })
-    history = history[-400:]
+    history.append(run_from_verdict(verdict, today, now))  # jeder Lauf bleibt erhalten
+    history = history[-MAX_RUNS:]
 
     render(verdict, history, now)
     HISTORY_FILE.parent.mkdir(exist_ok=True)

@@ -82,10 +82,15 @@
                  text-shadow: 0 1px 2px #000; }
   .fire .small, .ember .small { opacity: 1; }
   .days strong { color: var(--fg); }
-  .strip { display: flex; gap: 3px; flex-wrap: wrap; justify-content: center; max-width: 340px; }
-  .strip i { width: 8px; height: 8px; border-radius: 2px; background: #2a3a30; }
+  .strip { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; max-width: 420px; }
+  .strip i { display: block; width: 10px; height: 10px; border-radius: 2px; background: #2a3a30; }
   .strip i.f { background: #ff6a00; box-shadow: 0 0 6px #ff6a00; }
   .strip i.n { background: #b9501c; }
+  .strip i.x { background: transparent; outline: 1px solid rgba(255,255,255,.12); outline-offset: -1px; }
+  .strip a { display: block; line-height: 0; border-radius: 2px; }
+  .strip a:hover i, .strip a:focus-visible i { transform: scale(1.5); }
+  .strip i { transition: transform .12s; }
+  @media (max-width: 480px) { .strip { gap: 3px; max-width: 330px; } .strip i { width: 8px; height: 8px; } }
   footer a { color: var(--muted); }
   .small { font-size: .75rem; opacity: .8; }
 
@@ -128,7 +133,7 @@
   <footer>
     <div class="days">Letzter Großbrand: <strong>{{DAYS}}</strong></div>
     <div class="strip" aria-label="Die letzten 30 Tage">{{STRIP}}</div>
-    <div>Stand: {{UPDATED}} Uhr · bewertet per {{METHOD}}</div>
+    <div>Stand: {{UPDATED}} Uhr · bewertet per {{METHOD}} · {{TODAYLINK}}</div>
     <div class="small">{{IMPRESSUM}}Automatisch erstellt, ohne Gewähr. Patchen musst du trotzdem selbst.</div>
   </footer>
 </body>
