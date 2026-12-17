@@ -102,5 +102,24 @@
   ],
   "methode": "Claude (claude-sonnet-5-5)",
   "stand": "2026-12-16T20:25:24+00:00"
+ },
+ {
+  "datum": "2026-12-17",
+  "brennt": false,
+  "zustand": "noch",
+  "titel": "Cisco ASA und FTD: VPN-Lücke wird weiter ausgenutzt",
+  "themen": [
+   "noch: Cisco ASA und FTD: VPN-Lücke wird weiter ausgenutzt",
+   "glimmt: Fortinet FortiWeb: Kritische Lücke legt Admin-Hintertüren"
+  ],
+  "links": [
+   "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+   "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+   "https://www.heise.de/news/Angriffe-auf-22-Luecken-etwa-in-Cisco-ASA-FortiWeb-Veeam-und-SAP-11563882.html",
+   "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+   "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+  ],
+  "methode": "Claude (claude-sonnet-5-5)",
+  "stand": "2026-12-17T11:47:28+00:00"
  }
 ]
