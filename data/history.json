@@ -107,19 +107,19 @@
   "datum": "2026-12-17",
   "brennt": false,
   "zustand": "noch",
-  "titel": "Cisco ASA und FTD: VPN-Lücke wird weiter ausgenutzt",
+  "titel": "Microsoft IIS/ASP.NET: NemesIIS-Angriffe eskalieren bis zur Ransomware",
   "themen": [
-   "noch: Cisco ASA und FTD: VPN-Lücke wird weiter ausgenutzt",
-   "glimmt: Fortinet FortiWeb: Kritische Lücke legt Admin-Hintertüren"
+   "noch: Microsoft IIS/ASP.NET: NemesIIS-Angriffe eskalieren bis zur Ransomware",
+   "glimmt: Fortinet FortiWeb: Kritische Lücke legt Admin-Backdoors an"
   ],
   "links": [
-   "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
-   "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
-   "https://www.heise.de/news/Angriffe-auf-22-Luecken-etwa-in-Cisco-ASA-FortiWeb-Veeam-und-SAP-11563882.html",
+   "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
+   "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/",
+   "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
    "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
    "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
   ],
   "methode": "Claude (claude-sonnet-5-5)",
-  "stand": "2026-12-17T11:47:28+00:00"
+  "stand": "2026-12-17T17:20:07+00:00"
  }
 ]
