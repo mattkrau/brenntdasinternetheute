@@ -391,5 +391,49 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-18",
+  "stand": "2026-12-18T16:55:22+00:00",
+  "zustand": "noch",
+  "brennt": false,
+  "titel": "Microsoft IIS/ASP.NET: NemesIIS-Angriffe reichen weiter bis zur Ransomware",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "noch",
+    "titel": "Microsoft IIS/ASP.NET: NemesIIS-Angriffe reichen weiter bis zur Ransomware",
+    "begruendung": "Laut ThreatLocker eskalieren die NemesIIS-Angriffe von Aufklärung bis zum Ransomware-Einsatz. Microsoft warnt zudem, dass die HTTP.sys-Lücke IIS2Bleed nun ausgenutzt wird.",
+    "links": [
+     {
+      "titel": "Microsoft: Windows IIS2Bleed flaw now exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "NemesIIS exploitation: From reconnaissance to ransomware",
+      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
+      "quelle": "BleepingComputer"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "SonicWall SMA1000: Kritische Auth-Bypass-Lücke wird angegriffen",
+    "begruendung": "CVE-2026-152654 (CVSS 9.8) ermöglicht Authentifizierungsumgehung, SonicWall meldet Ausnutzungsversuche. Das Produkt ist weniger verbreitet als Massensoftware, daher kein Brand.",
+    "links": [
+     {
+      "titel": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
