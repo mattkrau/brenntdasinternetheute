@@ -484,5 +484,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-19",
+  "stand": "2026-12-19T16:03:03+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Linux-Kernel: Kritische TCP-Lücke auch ohne Multipath TCP auslösbar",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Linux-Kernel: Kritische TCP-Lücke auch ohne Multipath TCP auslösbar",
+    "begruendung": "Google-Forscher Jann Horn zeigt im Labortest, dass die kritische Kernel-Lücke über eine normale TCP-Verbindung auslösbar ist. Eine aktive Ausnutzung wird in der Meldung nicht erwähnt.",
+    "links": [
+     {
+      "titel": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Mitel MiCollab und MiVoice: Acht Lücken aktiv ausgenutzt",
+    "begruendung": "Mitel bestätigt die Ausnutzung von acht Lücken, darunter unauthentifizierte RCE (OS Command Injection). CISA hat sie in den KEV-Katalog aufgenommen. Das Produkt ist eher Nische, daher kein Brand.",
+    "links": [
+     {
+      "titel": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "quelle": "The Hacker News"
+     },
+     {
+      "titel": "CVE-2026-146888: Mitel MiCollab – Mitel MiCollab OS Command Injection Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+      "quelle": "CISA KEV"
+     }
+    ]
+   }
+  ]
  }
 ]
