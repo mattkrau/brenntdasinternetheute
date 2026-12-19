@@ -435,5 +435,54 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-19",
+  "stand": "2026-12-19T10:53:25+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "SonicWall SMA 1000: Kritische Auth-Bypass-Lücke wird angegriffen",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "SonicWall SMA 1000: Kritische Auth-Bypass-Lücke wird angegriffen",
+    "begruendung": "CVE-2026-152654 (CVSS 9.8) ist ein Authentifizierungs-Bypass in SMA-1000-Appliances. SonicWall meldet Angriffsversuche, das Patch ist verfügbar. Für einen Brand ist die Verbreitung zu gering.",
+    "links": [
+     {
+      "titel": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "quelle": "The Hacker News"
+     },
+     {
+      "titel": "Angriffe auf Barracuda ESG, Drupal, PingAM und SonicWall",
+      "url": "https://www.heise.de/news/Angriffe-auf-Barracuda-ESG-Drupal-PingAM-und-SonicWall-11565434.html",
+      "quelle": "heise Security"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Barracuda ESG: Neue Zero-Day-Lücke wird ausgenutzt",
+    "begruendung": "Barracuda hat Patches für eine in Command-Injection-Angriffen ausgenutzte Lücke im Email Security Gateway veröffentlicht. CISA hat sie in den KEV-Katalog aufgenommen. Das Produkt ist eher Nische.",
+    "links": [
+     {
+      "titel": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
