@@ -557,5 +557,27 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-20",
+  "stand": "2026-12-20T16:19:20+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Node.js 26.15.1 wird zum kritischen Sicherheitsupdate erklärt",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Node.js 26.15.1 wird zum kritischen Sicherheitsupdate erklärt",
+    "begruendung": "Das Node.js-Projekt stuft Version 26.15.1 als kritisches Sicherheitsupdate ein. Details, CVE-Nummer und bekannte Ausnutzung fehlen in der Meldung, daher nur Glimmen.",
+    "links": [
+     {
+      "titel": "Node.js 26.15.1 wird zum kritischen Sicherheitsupdate",
+      "url": "https://www.heise.de/news/Node-js-26-15-1-schliesst-kritische-Sicherheitsluecke-11566952.html",
+      "quelle": "heise Security"
+     }
+    ]
+   }
+  ]
  }
 ]
