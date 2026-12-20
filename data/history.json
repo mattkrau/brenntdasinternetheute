@@ -523,5 +523,39 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-20",
+  "stand": "2026-12-20T10:56:47+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Linux-Kernel: Kritische TCP-Lücke auch ohne Multipath TCP auslösbar",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Linux-Kernel: Kritische TCP-Lücke auch ohne Multipath TCP auslösbar",
+    "begruendung": "Google-Forscher Jann Horn zeigt im Labor, dass die kritische Lücke im Linux-Kernel-TCP-Code über eine normale TCP-Verbindung auslösbar ist. Von Ausnutzung in freier Wildbahn steht in der Meldung nichts.",
+    "links": [
+     {
+      "titel": "Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Acronis Backup-Plugin für cPanel/WHM: Zwei Lücken aktiv ausgenutzt",
+    "begruendung": "CISA hat zwei Schwachstellen mit hohem Schweregrad im Acronis-Backup-Plugin für cPanel und WHM in den KEV-Katalog aufgenommen. Sie werden aktiv ausgenutzt, betroffen sind Linux-Hostingserver, ein eher überschaubarer Kreis.",
+    "links": [
+     {
+      "titel": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
