@@ -579,5 +579,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-21",
+  "stand": "2026-12-21T13:17:12+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Keycloak: Kritische Auth-Bypass-Lücke ermöglicht Kontoübernahme",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Keycloak: Kritische Auth-Bypass-Lücke ermöglicht Kontoübernahme",
+    "begruendung": "Laut Berichten wird die Lücke in Keycloak bereits ausgenutzt, auch Admin-Konten lassen sich ohne Passwort und MFA übernehmen. Ein Update ist verfügbar; CVE und CVSS-Wert nennen die Meldungen nicht.",
+    "links": [
+     {
+      "titel": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "Single-Sign-on-System Keycloak: Lücke ermöglicht Kontoübernahme",
+      "url": "https://www.heise.de/news/Single-Sign-on-System-Keycloak-Luecke-ermoeglicht-Kontouebernahme-11568152.html",
+      "quelle": "heise Security"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Mitel MiCollab und Acronis Backup: Lücken werden angegriffen",
+    "begruendung": "Acht Schwachstellen in Mitel MiCollab und zwei im Acronis-Backup-Plug-in werden laut heise aktiv attackiert. Beides sind eher Nischen- bzw. Unternehmensprodukte, daher kein Brand.",
+    "links": [
+     {
+      "titel": "Angriffe auf Schwachstellen in Mitel MiCollab und Acronis Backup",
+      "url": "https://www.heise.de/news/Angriffe-auf-Schwachstellen-in-Mitel-MiCollab-und-Acronis-Backup-11567506.html",
+      "quelle": "heise Security"
+     }
+    ]
+   }
+  ]
  }
 ]
