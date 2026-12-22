@@ -657,5 +657,49 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-22",
+  "stand": "2026-12-22T12:50:31+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Ivanti ITSM Cloud nach KI-gestütztem Angriff mit gestohlenen Zugangsdaten offline",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Ivanti ITSM Cloud nach KI-gestütztem Angriff mit gestohlenen Zugangsdaten offline",
+    "begruendung": "Ivanti hat die gesamte ITSM-Cloud abgeschaltet, nachdem Angreifer eine Datenbank mit Kundenzugangsdaten abgriffen und Microsoft 365 angingen. Keine CVE, kein Massen-Exploit, aber ein ungewöhnlich drastischer Schritt.",
+    "links": [
+     {
+      "titel": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+      "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+      "quelle": "The Hacker News"
+     },
+     {
+      "titel": "Ivanti stoppt IT-Service-Management-Cloud nach Cybervorfall",
+      "url": "https://www.heise.de/news/Ivanti-stoppt-IT-Service-Management-Cloud-nach-Cybervorfall-11568976.html",
+      "quelle": "heise Security"
+     },
+     {
+      "titel": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
+      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "OpenWrt uhttpd: Root-Kommandos ohne Login über Weboberfläche",
+    "begruendung": "OpenWrt 25.12.7 schließt eine kritische Lücke im Standard-Webserver uhttpd, die Kommandos als root ohne Anmeldung erlaubt. Von Ausnutzung ist in den Meldungen keine Rede.",
+    "links": [
+     {
+      "titel": "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+      "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
