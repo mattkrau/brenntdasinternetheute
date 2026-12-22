@@ -701,5 +701,49 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-22",
+  "stand": "2026-12-22T18:16:29+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Ivanti ITSM Cloud: KI-gestützter Angriff, Dienste abgeschaltet",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Ivanti ITSM Cloud: KI-gestützter Angriff, Dienste abgeschaltet",
+    "begruendung": "Ivanti hat die gesamte ITSM-Cloud offline genommen, nachdem Angreifer eine Datenbank mit Kundenzugangsdaten abgegriffen und gegen Microsoft-365-Umgebungen genutzt haben. Betroffen ist nur eine begrenzte Zahl von Kunden, eine CVE oder ein CVSS-Wert wird nicht genannt.",
+    "links": [
+     {
+      "titel": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+      "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+      "quelle": "The Hacker News"
+     },
+     {
+      "titel": "Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign",
+      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "quelle": "The Hacker News"
+     },
+     {
+      "titel": "Ivanti stoppt IT-Service-Management-Cloud nach Cybervorfall",
+      "url": "https://www.heise.de/news/Ivanti-stoppt-IT-Service-Management-Cloud-nach-Cybervorfall-11568976.html",
+      "quelle": "heise Security"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "ServiceNow AI Platform: Unauthentifizierte RCE in CISA-KEV aufgenommen",
+    "begruendung": "CVE-2026-138442 (Unsafe Reflection) erlaubt unauthentifizierten Angreifern, die Script-Sandbox zu umgehen und Code auszuführen. CISA führt die Lücke im KEV-Katalog, einen CVSS-Wert nennen die Meldungen nicht.",
+    "links": [
+     {
+      "titel": "CVE-2026-138442: ServiceNow ServiceNow AI Platform – ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "quelle": "CISA KEV"
+     }
+    ]
+   }
+  ]
  }
 ]
