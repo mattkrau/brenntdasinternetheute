@@ -789,5 +789,49 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-23",
+  "stand": "2026-12-23T18:12:39+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "ServiceNow AI Platform: Kritische Zero-Day-Lücke wird aktiv ausgenutzt",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "ServiceNow AI Platform: Kritische Zero-Day-Lücke wird aktiv ausgenutzt",
+    "begruendung": "Laut ServiceNow und CISA nutzen Angreifer CVE-2026-138442 aus: unauthentifizierte Code-Ausführung per Sandbox-Bypass. Eine CVSS-Angabe fehlt, und das Produkt ist verbreitet, aber kein Massenziel im Stil von Log4Shell.",
+    "links": [
+     {
+      "titel": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "Warnung vor Angriffen auf Lücken in ServiceNow AI Platform und iOS",
+      "url": "https://www.heise.de/news/Warnung-vor-Angriffen-auf-Luecken-in-ServiceNow-AI-Platform-und-iOS-11570193.html",
+      "quelle": "heise Security"
+     },
+     {
+      "titel": "CVE-2026-138442: ServiceNow ServiceNow AI Platform – ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "quelle": "CISA KEV"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Grafana: Kritische Lücke erlaubt Code-Ausführung durch Viewer",
+    "begruendung": "Grafana Labs hat eine kritische Lücke in den SQL Expressions gepatcht, über die Nutzer mit Viewer-Rolle Code ausführen könnten. Eine Ausnutzung ist bislang nicht gemeldet, eine CVE-Nummer fehlt in der Meldung.",
+    "links": [
+     {
+      "titel": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
+      "url": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
