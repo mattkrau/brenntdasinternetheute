@@ -745,5 +745,49 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-23",
+  "stand": "2026-12-23T12:30:04+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "ServiceNow AI Platform: Unauthentifizierte RCE-Lücke wird ausgenutzt",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "ServiceNow AI Platform: Unauthentifizierte RCE-Lücke wird ausgenutzt",
+    "begruendung": "CVE-2026-138442 erlaubt unauthentifizierten Angreifern, die Script-Sandbox zu umgehen und Code auszuführen. CISA bestätigt Ausnutzung, aber die Plattform ist weniger verbreitet als Brand-Kaliber, CVSS-Wert nennen die Meldungen nicht.",
+    "links": [
+     {
+      "titel": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "Warnung vor Angriffen auf Lücken in ServiceNow AI Platform und iOS",
+      "url": "https://www.heise.de/news/Warnung-vor-Angriffen-auf-Luecken-in-ServiceNow-AI-Platform-und-iOS-11570193.html",
+      "quelle": "heise Security"
+     },
+     {
+      "titel": "CVE-2026-138442: ServiceNow ServiceNow AI Platform – ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+      "quelle": "CISA KEV"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "OpenWrt uhttpd: Root-RCE ohne Login in Router-Weboberfläche",
+    "begruendung": "Kritische Lücke im Standard-Webserver uhttpd erlaubt Befehle als root ohne Anmeldung, behoben in 25.12.7. Von Ausnutzung oder Exploits steht in der Meldung nichts, die Verbreitung ist begrenzt.",
+    "links": [
+     {
+      "titel": "OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+      "url": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
