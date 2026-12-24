@@ -833,5 +833,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-24",
+  "stand": "2026-12-24T12:38:36+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Trellix HX: Drei kritische Lücken werden aktiv ausgenutzt",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Trellix HX: Drei kritische Lücken werden aktiv ausgenutzt",
+    "begruendung": "Europäische Behörden warnen vor Angriffen auf Trellix-HX-Appliances, darunter eine Lücke mit CVSS 10.0 (Command Execution) und CVE-2026-107101 (CVSS 9.2, Auth-Bypass). Die Appliances sind aber ein Nischenprodukt.",
+    "links": [
+     {
+      "titel": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "ServiceNow AI Platform: Kritischer Zero-Day wird ausgenutzt",
+    "begruendung": "ServiceNow warnt vor einer kritischen Zero-Day-Lücke in der AI Platform, die bereits angegriffen wird; CISA bestätigt die Ausnutzung. Weit verbreitet, aber zu wenig Details für einen Brand.",
+    "links": [
+     {
+      "titel": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "Warnung vor Angriffen auf Lücken in ServiceNow AI Platform und iOS",
+      "url": "https://www.heise.de/news/Warnung-vor-Angriffen-auf-Luecken-in-ServiceNow-AI-Platform-und-iOS-11570193.html",
+      "quelle": "heise Security"
+     }
+    ]
+   }
+  ]
  }
 ]
