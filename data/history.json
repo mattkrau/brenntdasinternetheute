@@ -872,5 +872,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-24",
+  "stand": "2026-12-24T17:55:43+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "PaperCut NG/MF: KI-gestützte Zero-Day-Angriffe auf Internet-Server",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "PaperCut NG/MF: KI-gestützte Zero-Day-Angriffe auf Internet-Server",
+    "begruendung": "PaperCut warnt vor komplexen, KI-generierten mehrstufigen Angriffen auf aus dem Internet erreichbare NG/MF-Server. Weit verbreitet, aber ohne CVE und CVSS in den Meldungen, daher kein Brand.",
+    "links": [
+     {
+      "titel": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "PaperCut Warns of AI-Generated Attacks Targeting Internet-Facing NG/MF Servers",
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Trellix HX: Drei kritische Lücken aktiv ausgenutzt, eine mit CVSS 10.0",
+    "begruendung": "Europäische Behörden warnen vor aktiver Ausnutzung, u. a. CVE-2026-107101 (CVSS 9.2) als Auth-Bypass. Appliance ist eher Nischenprodukt, daher nur Glimmen.",
+    "links": [
+     {
+      "titel": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
