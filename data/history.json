@@ -950,5 +950,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-25",
+  "stand": "2026-12-25T17:56:06+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "PaperCut NG/MF: Zero-Days werden aktiv ausgenutzt",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "PaperCut NG/MF: Zero-Days werden aktiv ausgenutzt",
+    "begruendung": "PaperCut warnt vor aktiver Ausnutzung mehrerer ungepatchter Lücken in aus dem Internet erreichbaren NG/MF-Servern, angeblich mit KI-generierten Angriffsketten. Eine CVE-Nummer oder ein CVSS-Wert steht nicht in den Meldungen, die Software ist eher Nische.",
+    "links": [
+     {
+      "titel": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Adminer: Kritische Pre-Auth-RCE, Docker-Image bleibt verwundbar",
+    "begruendung": "Adminer 6.3.4 schließt eine Lücke, die unauthentifizierte Codeausführung über die Login-Seite erlaubt (CVSS 9,8 laut Maintainer). Das offizielle Docker-Image liefert noch die verwundbare Version aus. Ausnutzung ist nicht bekannt.",
+    "links": [
+     {
+      "titel": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
