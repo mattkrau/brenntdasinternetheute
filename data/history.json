@@ -1028,5 +1028,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-26",
+  "stand": "2026-12-26T16:58:15+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Adminer: Kritische Pre-Auth-RCE, Docker-Image weiter verwundbar",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Adminer: Kritische Pre-Auth-RCE, Docker-Image weiter verwundbar",
+    "begruendung": "Adminer 6.3.4 schließt eine unauthentifizierte RCE über den PostgreSQL-Login (CVSS 9.8 laut Maintainer). Das offizielle Docker-Image liefert noch die verwundbare Version aus; von Ausnutzung steht nichts in den Meldungen.",
+    "links": [
+     {
+      "titel": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Debian und Ubuntu: Anacron-Hintertür nach einem Jahr entdeckt",
+    "begruendung": "Google fand in Debians Anacron-Paketen eine ein Jahr alte Hintertür zur Rechteausweitung auf root, betroffen sind Debian testing, Ubuntu 26.10 und Kali. Ein Fix ist verfügbar, aber keine Massenausnutzung bekannt.",
+    "links": [
+     {
+      "titel": "Linux: Hintertür in Debian und Ubuntu nach einem Jahr geschlossen",
+      "url": "https://www.heise.de/news/Linux-Hintertuer-in-Debian-und-Ubuntu-nach-einem-Jahr-geschlossen-11571719.html",
+      "quelle": "heise Security"
+     },
+     {
+      "titel": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "quelle": "BleepingComputer"
+     }
+    ]
+   }
+  ]
  }
 ]
