@@ -1076,5 +1076,44 @@
   "titel": "Nur die üblichen Patches",
   "methode": "Claude (claude-sonnet-5-5)",
   "themen": []
+ },
+ {
+  "datum": "2026-12-27",
+  "stand": "2026-12-27T17:29:57+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Coinbase: Ausgenutzte Plattform-Lücke bringt rund 86 Millionen Dollar Verlust",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Coinbase: Ausgenutzte Plattform-Lücke bringt rund 86 Millionen Dollar Verlust",
+    "begruendung": "Angreifer nutzten an Weihnachten eine Schwachstelle in der Coinbase-Plattform und entwendeten Firmengelder. Das ist ein Einzelfall bei einem Anbieter ohne CVE oder CVSS-Wert, kein Internet-Flächenbrand.",
+    "links": [
+     {
+      "titel": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "Kryptobörse Coinbase erleidet Cyberangriff",
+      "url": "https://www.heise.de/news/Waehrend-der-Weihnachtstage-Kryptoboerse-Coinbase-erleidet-Cyberangriff-11572151.html",
+      "quelle": "heise Security"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Yotpo: Dienstleister-Vorfall legt Kundendaten von IKEA, Patagonia und Co. offen",
+    "begruendung": "Ein Sicherheitsvorfall beim Dienstleister Yotpo betrifft laut Meldung Millionen Onlinekunden mehrerer Händler. Das ist ein Datenleck ohne Schwachstelle mit CVE oder Massenausnutzung.",
+    "links": [
+     {
+      "titel": "Sicherheitsvorfall bei Yotpo betrifft Millionen Onlinekunden weltweit",
+      "url": "https://www.heise.de/news/IKEA-Flaconi-Co-Datenabfluss-bei-Dienstleister-betrifft-Millionen-11571923.html",
+      "quelle": "heise Security"
+     }
+    ]
+   }
+  ]
  }
 ]
