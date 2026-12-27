@@ -1067,5 +1067,14 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-27",
+  "stand": "2026-12-27T11:55:09+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Nur die üblichen Patches",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": []
  }
 ]
