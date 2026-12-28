@@ -1115,5 +1115,39 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-28",
+  "stand": "2026-12-28T14:35:53+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Apache ActiveMQ Classic: Unauthentifizierte RCE bei aktiviertem WebSocket",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Apache ActiveMQ Classic: Unauthentifizierte RCE bei aktiviertem WebSocket",
+    "begruendung": "Kritische Lücke erlaubt Codeausführung ohne Login, aber nur bei erreichbarem WebSocket-Connector. Patches (5.19.13, 6.4.1) sind verfügbar, Ausnutzung wird nicht gemeldet.",
+    "links": [
+     {
+      "titel": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Cacti: Kritische Lücke erlaubt Admin-Anlage ohne Login",
+    "begruendung": "Unauthentifizierter Angreifer kann dauerhaft Admin-Konten anlegen, aber nur bei Nginx-Setups mit PHP-FPM ohne Dateiprüfung. Nischenprodukt, keine Ausnutzung gemeldet.",
+    "links": [
+     {
+      "titel": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
