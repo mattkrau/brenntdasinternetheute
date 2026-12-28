@@ -1149,5 +1149,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-28",
+  "stand": "2026-12-28T21:41:14+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "HaloPSA: Unauthentifizierte RCE wird aktiv ausgenutzt",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "HaloPSA: Unauthentifizierte RCE wird aktiv ausgenutzt",
+    "begruendung": "Für die PSA-Software HaloPSA ist ein Exploit samt Proof-of-Concept öffentlich, Self-Hosted-Instanzen werden angegriffen, und der Hersteller nahm seine Hosted-Plattform offline. Es ist aber ein Nischenprodukt für IT-Dienstleister.",
+    "links": [
+     {
+      "titel": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Apache ActiveMQ Classic: Kritische unauthentifizierte RCE mit WebSockets",
+    "begruendung": "Eine kritische Lücke erlaubt unauthentifizierte Codeausführung auf Brokern mit aktivem WebSocket-Connector. Gepatcht ist sie in 5.19.13 und 6.4.1, von Ausnutzung steht nichts in den Meldungen.",
+    "links": [
+     {
+      "titel": "Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
