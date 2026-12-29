@@ -1227,5 +1227,49 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-29",
+  "stand": "2026-12-29T19:07:46+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "HaloPSA: Halo2Shell-Lücke wird auf self-hosted Servern ausgenutzt",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "HaloPSA: Halo2Shell-Lücke wird auf self-hosted Servern ausgenutzt",
+    "begruendung": "Kritische Zero-Day-Lücke in HaloPSA, Exploit-Code ist öffentlich, Halo sieht begrenzte Ausnutzung auf ungepatchten Self-Hosted-Instanzen. Für einen Brand ist die Verbreitung zu nischig, CVE und CVSS fehlen in den Meldungen.",
+    "links": [
+     {
+      "titel": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "SonicWall SMA 1000: Auth-Bypass wird aktiv ausgenutzt",
+    "begruendung": "CISA hat CVE-2026-152654 (Auth-Bypass in der REST-API der Management-Konsole) in den KEV-Katalog aufgenommen. Betroffen ist ein Appliance-Nischenprodukt, daher kein Brand.",
+    "links": [
+     {
+      "titel": "CISA confirms SonicWall auth bypass now exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "CVE-2026-152654: SonicWall SMA1000 Appliances – SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "quelle": "CISA KEV"
+     }
+    ]
+   }
+  ]
  }
 ]
