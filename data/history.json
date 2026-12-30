@@ -1310,5 +1310,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-30",
+  "stand": "2026-12-30T18:42:12+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Citrix NetScaler: Massenausnutzung einer Auth-Bypass-Lücke",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Citrix NetScaler: Massenausnutzung einer Auth-Bypass-Lücke",
+    "begruendung": "SOCRadar meldet am 24.12. einen Massenscan auf 9.337 NetScaler-Endpunkte in 69 Ländern mit einem Auth-Bypass, der inzwischen gepatcht ist. CVE und CVSS fehlen in der Meldung, die Lage wirkt eher eingegrenzt.",
+    "links": [
+     {
+      "titel": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Trellix HX Console: Verkettete Lücken aktiv ausgenutzt",
+    "begruendung": "CISA nimmt drei Trellix-HX-Lücken in den KEV-Katalog auf, darunter unauthentifizierte Auth-Bypässe und SSRF mit Befehlsausführung (CVE-2026-13403). Das Produkt ist ein Nischenprodukt, daher kein Brand.",
+    "links": [
+     {
+      "titel": "CVE-2026-13403: Trellix Trellix HX Console – Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+      "quelle": "CISA KEV"
+     },
+     {
+      "titel": "CVE-2026-107105: Trellix Trellix HX Console – Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+      "quelle": "CISA KEV"
+     }
+    ]
+   }
+  ]
  }
 ]
