@@ -1271,5 +1271,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-30",
+  "stand": "2026-12-30T12:58:09+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "GNU glibc: 26 Jahre alte Lücke gibt lokal Root",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "GNU glibc: 26 Jahre alte Lücke gibt lokal Root",
+    "begruendung": "Lokale Rechteausweitung in der GNU C Library gibt unprivilegierten Nutzern Root auf Standardinstallationen großer Linux-Distributionen. Nur lokal, von Ausnutzung ist nichts gemeldet.",
+    "links": [
+     {
+      "titel": "26-year-old Linux glibc flaw gives hackers root on most distros",
+      "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+      "quelle": "BleepingComputer"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "ByteDance UI-TARS: CVSS-10-Lücke aktiv ausgenutzt",
+    "begruendung": "CVE-2026-81735 (CVSS 10.0) erlaubt Befehlsausführung ohne Authentifizierung und wird bereits ausgenutzt. Betroffen ist ein Nischenprodukt, in drei npm-Paketen noch ungepatcht.",
+    "links": [
+     {
+      "titel": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "quelle": "The Hacker News"
+     },
+     {
+      "titel": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "quelle": "BleepingComputer"
+     }
+    ]
+   }
+  ]
  }
 ]
