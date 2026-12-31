@@ -1388,5 +1388,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2026-12-31",
+  "stand": "2026-12-31T19:00:04+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Citrix NetScaler: Massenscan nutzt Auth-Bypass-Lücke aus",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Citrix NetScaler: Massenscan nutzt Auth-Bypass-Lücke aus",
+    "begruendung": "SOCRadar meldet am 24.12. eine Massenausnutzung eines bereits gepatchten Auth-Bypass bei rund 9.337 NetScaler-Endpunkten in 69 Ländern. CVE und CVSS nennen die Meldungen nicht, und der Vorfall liegt schon einige Tage zurück.",
+    "links": [
+     {
+      "titel": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Trellix HX Console: Mehrere ausgenutzte Lücken in CISA-KEV",
+    "begruendung": "CISA nahm unauthentifizierte Auth-Bypass- und SSRF-Lücken mit Codeausführung (u. a. CVE-2026-13403) in den KEV-Katalog auf. Das Produkt ist vergleichsweise Nische, daher kein Brand.",
+    "links": [
+     {
+      "titel": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "quelle": "The Hacker News"
+     },
+     {
+      "titel": "CVE-2026-13403: Trellix Trellix HX Console – Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+      "quelle": "CISA KEV"
+     }
+    ]
+   }
+  ]
  }
 ]
