@@ -1427,5 +1427,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2027-01-01",
+  "stand": "2027-01-01T13:48:34+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "HaloPSA: Auth-Bypass Halo2Shell wird aktiv ausgenutzt",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "HaloPSA: Auth-Bypass Halo2Shell wird aktiv ausgenutzt",
+    "begruendung": "CVE-2026-160777 (CVSS v4 9,3) erlaubt unauthentifizierten Angreifern SQL-Ausführung über /api/Tickets. CISA meldet aktive Ausnutzung, aber HaloPSA ist eher Nischensoftware.",
+    "links": [
+     {
+      "titel": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "quelle": "The Hacker News"
+     },
+     {
+      "titel": "CVE-2026-160777: Halo Service Solutions HaloPSA – Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+      "quelle": "CISA KEV"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "GitHub Actions: Lücke gefährdet CI/CD-Workflows, Notfall-Fix",
+    "begruendung": "GitHub hat eine potenzielle Lücke behoben, über die Angreifer bestimmte Actions-Workflows hätten kompromittieren können. Ausnutzung und CVE-Nummer sind in der Meldung nicht genannt, die Reichweite ist groß.",
+    "links": [
+     {
+      "titel": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions",
+      "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
