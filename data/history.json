@@ -1505,5 +1505,44 @@
     ]
    }
   ]
+ },
+ {
+  "datum": "2027-01-02",
+  "stand": "2027-01-02T12:26:18+00:00",
+  "zustand": "nein",
+  "brennt": false,
+  "titel": "Apple iOS 27: Exploit-Kit d0wnp0ur greift iPhones über Safari an",
+  "methode": "Claude (claude-sonnet-5-5)",
+  "themen": [
+   {
+    "stufe": "glimmt",
+    "titel": "Apple iOS 27: Exploit-Kit d0wnp0ur greift iPhones über Safari an",
+    "begruendung": "Laut iVerify und Report URI wird der Exploit-Chain auf manipulierten Websites aktiv genutzt, ohne Nutzerinteraktion, um Session-Cookies zu stehlen. CVE-Nummern und CVSS-Werte nennen die Meldungen nicht, der Ausnutzungsumfang bleibt unklar.",
+    "links": [
+     {
+      "titel": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+      "quelle": "BleepingComputer"
+     },
+     {
+      "titel": "New d0wnp0ur Exploit Kit Targets iOS 27 Users Through Hacked Websites Without User Interaction",
+      "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   },
+   {
+    "stufe": "glimmt",
+    "titel": "Foxit Admin Console: Cross-Tenant-Lücke bei Angriffen auf Entra-SSO ausgenutzt",
+    "begruendung": "Angreifer nutzten eine Cross-Tenant-Autorisierungslücke in der Foxit Admin Console, nachdem massenhaft bösartige Anmeldungen an der PDF-SSO-Anwendung aufgefallen waren. Betroffen sind eher Foxit-Kunden als das halbe Internet, CVE und CVSS fehlen.",
+    "links": [
+     {
+      "titel": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "quelle": "The Hacker News"
+     }
+    ]
+   }
+  ]
  }
 ]
